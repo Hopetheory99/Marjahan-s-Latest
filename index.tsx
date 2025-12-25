@@ -9,7 +9,9 @@ import App from './App';
 const rootElement = document.getElementById('root');
 
 if (!rootElement) {
-  throw new Error("Critical Failure: Root element not found. Check index.html mounting point.");
+  throw new Error(
+    'Critical Failure: Root element not found. Check index.html mounting point.'
+  );
 }
 
 const root = ReactDOM.createRoot(rootElement);

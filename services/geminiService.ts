@@ -1,7 +1,6 @@
-
-import { GoogleGenAI, Type } from "@google/genai";
-import { Product } from "../types";
-import { PRODUCTS } from "../constants";
+import { GoogleGenAI, Type } from '@google/genai';
+import { Product } from '../types';
+import { PRODUCTS } from '../constants';
 
 const extractJson = (text: string) => {
   try {
@@ -9,7 +8,7 @@ const extractJson = (text: string) => {
     if (!match) return null;
     return JSON.parse(match[0]);
   } catch (e) {
-    console.error("JSON Parse Error:", e);
+    console.error('JSON Parse Error:', e);
     return null;
   }
 };
@@ -41,10 +40,10 @@ export const getAgentInsights = async (storeData: any) => {
     `;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3-pro-preview",
+      model: 'gemini-3-pro-preview',
       contents: prompt,
       config: {
-        responseMimeType: "application/json",
+        responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
           properties: {
@@ -52,16 +51,22 @@ export const getAgentInsights = async (storeData: any) => {
             marketSentiment: { type: Type.STRING },
             recommendation: { type: Type.STRING },
             topPerformer: { type: Type.STRING },
-            efficiencyScore: { type: Type.NUMBER }
+            efficiencyScore: { type: Type.NUMBER },
           },
-          required: ["status", "marketSentiment", "recommendation", "topPerformer", "efficiencyScore"]
-        }
-      }
+          required: [
+            'status',
+            'marketSentiment',
+            'recommendation',
+            'topPerformer',
+            'efficiencyScore',
+          ],
+        },
+      },
     });
 
     return extractJson(response.text);
   } catch (error) {
-    console.error("Agent Manager Logic Failure:", error);
+    console.error('Agent Manager Logic Failure:', error);
     return null;
   }
 };
@@ -69,43 +74,53 @@ export const getAgentInsights = async (storeData: any) => {
 /**
  * AI Recommendations Engine
  */
-export const getAIRecommendations = async (userInterests: string[], currentCart: Product[]) => {
+export const getAIRecommendations = async (
+  userInterests: string[],
+  currentCart: Product[]
+) => {
   try {
-    const ai = new GoogleGenAI({apiKey: process.env.API_KEY});
-    const prompt = `User interests: ${userInterests.join(', ')}. Cart: ${currentCart.map(i => i.name).join(', ')}. 
-    Suggest 3 unique items from this catalog: ${JSON.stringify(PRODUCTS.map(p => ({ id: p.id, name: p.name, category: p.category })))}. 
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const prompt = `User interests: ${userInterests.join(', ')}. Cart: ${currentCart.map((i) => i.name).join(', ')}. 
+    Suggest 3 unique items from this catalog: ${JSON.stringify(PRODUCTS.map((p) => ({ id: p.id, name: p.name, category: p.category })))}. 
     Return a JSON array of objects: { "productId": string, "reason": string }. 
     Brand: Marjahan's (Luxury at Affordability). Style: Heritage 2025.`;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3-pro-preview",
+      model: 'gemini-3-pro-preview',
       contents: prompt,
       config: {
-        responseMimeType: "application/json",
+        responseMimeType: 'application/json',
         responseSchema: {
           type: Type.ARRAY,
           items: {
             type: Type.OBJECT,
             properties: {
               productId: { type: Type.STRING },
-              reason: { type: Type.STRING }
+              reason: { type: Type.STRING },
             },
-            required: ["productId", "reason"]
-          }
-        }
-      }
+            required: ['productId', 'reason'],
+          },
+        },
+      },
     });
 
-    return extractJson(response.text) || PRODUCTS.filter(p => p.isFeatured).slice(0, 3).map(p => ({
-      productId: p.id,
-      reason: "Our most coveted heritage piece."
-    }));
+    return (
+      extractJson(response.text) ||
+      PRODUCTS.filter((p) => p.isFeatured)
+        .slice(0, 3)
+        .map((p) => ({
+          productId: p.id,
+          reason: 'Our most coveted heritage piece.',
+        }))
+    );
   } catch (error) {
-    console.error("AI Recommendation Failure:", error);
-    return PRODUCTS.filter(p => p.isFeatured).slice(0, 3).map(p => ({
-      productId: p.id,
-      reason: "A timeless heritage signature."
-    }));
+    console.error('AI Recommendation Failure:', error);
+    return PRODUCTS.filter((p) => p.isFeatured)
+      .slice(0, 3)
+      .map((p) => ({
+        productId: p.id,
+        reason: 'A timeless heritage signature.',
+      }));
   }
 };
 
@@ -114,7 +129,7 @@ export const getAIRecommendations = async (userInterests: string[], currentCart:
  */
 export const chatWithAssistant = async (message: string) => {
   try {
-    const ai = new GoogleGenAI({apiKey: process.env.API_KEY});
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: message,
@@ -127,31 +142,34 @@ export const chatWithAssistant = async (message: string) => {
         2. Refer to customers as "Guest" or "Respected Guest".
         3. Provide current Dhaka gold rates using grounding.
         4. Refer to Facebook flagship: Marjahans2025 (https://www.facebook.com/Marjahans2025/).
-        5. Use [[ID]] to suggest products. IDs available: ${PRODUCTS.map(p => `${p.name} [[${p.id}]]`).join(', ')}.`,
-        tools: [{ googleSearch: {} }]
-      }
+        5. Use [[ID]] to suggest products. IDs available: ${PRODUCTS.map((p) => `${p.name} [[${p.id}]]`).join(', ')}.`,
+        tools: [{ googleSearch: {} }],
+      },
     });
 
-    const text = response.text || "";
+    const text = response.text || '';
     const productMatches = text.match(/\[\[(\d+)\]\]/g);
-    const suggestedProductIds = productMatches ? Array.from(new Set(productMatches.map(m => m.replace(/[\[\]]/g, '')))) : [];
+    const suggestedProductIds = productMatches
+      ? Array.from(new Set(productMatches.map((m) => m.replace(/[\[\]]/g, ''))))
+      : [];
 
     return {
       text: text.replace(/\[\[(\d+)\]\]/g, '').trim(),
       suggestedProductIds,
-      sources: response.candidates?.[0]?.groundingMetadata?.groundingChunks
-        ?.filter((chunk: any) => chunk.web)
-        .map((chunk: any) => ({
-          title: chunk.web.title,
-          uri: chunk.web.uri
-        })) || []
+      sources:
+        response.candidates?.[0]?.groundingMetadata?.groundingChunks
+          ?.filter((chunk: any) => chunk.web)
+          .map((chunk: any) => ({
+            title: chunk.web.title,
+            uri: chunk.web.uri,
+          })) || [],
     };
   } catch (error) {
     return {
-      text: "Assalamu Alaikum. I am experiencing a brief moment of silence in our archives. Please reach our human concierges at our Facebook flagship (Marjahans2025) for immediate assistance.",
+      text: 'Assalamu Alaikum. I am experiencing a brief moment of silence in our archives. Please reach our human concierges at our Facebook flagship (Marjahans2025) for immediate assistance.',
       suggestedProductIds: [],
       sources: [],
-      isFallback: true
+      isFallback: true,
     };
   }
 };
@@ -161,19 +179,25 @@ export const chatWithAssistant = async (message: string) => {
  */
 export const generateBespokeDesign = async (description: string) => {
   try {
-    const ai = new GoogleGenAI({apiKey: process.env.API_KEY});
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
     const response = await ai.models.generateContent({
       model: 'gemini-2.5-flash-image',
       contents: {
-        parts: [{ text: `A ultra-luxury handcrafted jewelry piece, ${description}, 22K gold textures, emerald and ruby details, studio lighting, white background.` }]
+        parts: [
+          {
+            text: `A ultra-luxury handcrafted jewelry piece, ${description}, 22K gold textures, emerald and ruby details, studio lighting, white background.`,
+          },
+        ],
       },
-      config: { imageConfig: { aspectRatio: "1:1" } }
+      config: { imageConfig: { aspectRatio: '1:1' } },
     });
 
-    const part = response.candidates?.[0]?.content?.parts.find(p => p.inlineData);
+    const part = response.candidates?.[0]?.content?.parts.find(
+      (p) => p.inlineData
+    );
     return part ? `data:image/png;base64,${part.inlineData.data}` : null;
   } catch (error) {
-    console.error("Design Generation Error:", error);
+    console.error('Design Generation Error:', error);
     return null;
   }
 };

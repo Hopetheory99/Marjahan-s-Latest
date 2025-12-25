@@ -1,4 +1,3 @@
-
 export interface Product {
   id: string;
   name: string;
@@ -54,5 +53,11 @@ export interface AgentInsights {
   efficiencyScore: number;
 }
 
-export type Category = 'All' | 'Necklace' | 'Earring' | 'Ring' | 'Bracelet' | 'Bangle';
+export type Category =
+  | 'All'
+  | 'Necklace'
+  | 'Earring'
+  | 'Ring'
+  | 'Bracelet'
+  | 'Bangle';
 export type Currency = 'USD' | 'BDT';

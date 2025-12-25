@@ -1,7 +1,14 @@
-
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingBag, Menu, X, Heart, Sparkles, User, TrendingUp } from 'lucide-react';
+import {
+  ShoppingBag,
+  Menu,
+  X,
+  Heart,
+  Sparkles,
+  User,
+  TrendingUp,
+} from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -33,7 +40,10 @@ const Navbar: React.FC = () => {
               Live Gold Rate (Dhaka Market): 22K Hallmarked — ৳114,240 / bhori
             </span>
             <span className="opacity-40">•</span>
-            <span>Marjahan Heritage Signature Series now available for bespoke reservations</span>
+            <span>
+              Marjahan Heritage Signature Series now available for bespoke
+              reservations
+            </span>
             <span className="opacity-40">•</span>
             <span>Est. 1994 — Dhaka’s most trusted artisans</span>
             <span className="opacity-40">•</span>
@@ -45,19 +55,27 @@ const Navbar: React.FC = () => {
         </div>
       </div>
 
-      <nav className={`fixed top-8 w-full z-[100] transition-all duration-700 ${
-        scrolled ? 'bg-black/90 backdrop-blur-xl py-4 border-b border-gold/10' : 'bg-transparent py-8'
-      }`}>
+      <nav
+        className={`fixed top-8 w-full z-[100] transition-all duration-700 ${
+          scrolled
+            ? 'bg-black/90 backdrop-blur-xl py-4 border-b border-gold/10'
+            : 'bg-transparent py-8'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
-          <button 
-            onClick={() => setIsOpen(true)} 
+          <button
+            onClick={() => setIsOpen(true)}
             className="lg:hidden text-white/70 hover:text-gold transition-colors"
             aria-label="Open menu"
           >
             <Menu size={24} />
           </button>
 
-          <Link to="/" className="flex flex-col items-center group" aria-label="Marjahan's Home">
+          <Link
+            to="/"
+            className="flex flex-col items-center group"
+            aria-label="Marjahan's Home"
+          >
             <span className="font-serif text-2xl lg:text-3xl font-bold tracking-[0.3em] text-white group-hover:text-gold transition-colors duration-500 uppercase">
               Marjahan<span className="text-gold">'</span>s
             </span>
@@ -68,8 +86,8 @@ const Navbar: React.FC = () => {
 
           <div className="hidden lg:flex items-center space-x-12">
             {['Shop', 'Story', 'Bespoke'].map((item) => (
-              <Link 
-                key={item} 
+              <Link
+                key={item}
                 to={item === 'Bespoke' ? '/bespoke' : `/${item.toLowerCase()}`}
                 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/50 hover:text-gold transition-all duration-300 relative group"
               >
@@ -80,13 +98,21 @@ const Navbar: React.FC = () => {
           </div>
 
           <div className="flex items-center space-x-6 lg:space-x-8">
-            <Link to="/wishlist" className="relative text-white/70 hover:text-gold transition-colors" aria-label={`Wishlist (${wishlist.length} items)`}>
+            <Link
+              to="/wishlist"
+              className="relative text-white/70 hover:text-gold transition-colors"
+              aria-label={`Wishlist (${wishlist.length} items)`}
+            >
               <Heart size={20} />
               {wishlist.length > 0 && (
                 <span className="absolute -top-1 -right-1 w-2 h-2 bg-gold rounded-full shadow-[0_0_8px_rgba(212,175,55,1)]"></span>
               )}
             </Link>
-            <Link to="/cart" className="relative text-white/70 hover:text-gold transition-colors" aria-label={`Shopping cart (${totalItems} items)`}>
+            <Link
+              to="/cart"
+              className="relative text-white/70 hover:text-gold transition-colors"
+              aria-label={`Shopping cart (${totalItems} items)`}
+            >
               <ShoppingBag size={20} />
               {totalItems > 0 && (
                 <span className="absolute -top-2 -right-2 bg-gold text-black text-[9px] font-black w-4 h-4 flex items-center justify-center rounded-full">
@@ -94,7 +120,11 @@ const Navbar: React.FC = () => {
                 </span>
               )}
             </Link>
-            <Link to="/profile" className="hidden sm:block text-white/70 hover:text-gold transition-colors" aria-label="User profile">
+            <Link
+              to="/profile"
+              className="hidden sm:block text-white/70 hover:text-gold transition-colors"
+              aria-label="User profile"
+            >
               <User size={20} />
             </Link>
           </div>
@@ -102,24 +132,31 @@ const Navbar: React.FC = () => {
 
         <AnimatePresence>
           {isOpen && (
-            <motion.div 
+            <motion.div
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
               className="fixed inset-0 bg-black z-[200] flex flex-col p-12"
             >
-              <button 
-                onClick={() => setIsOpen(false)} 
+              <button
+                onClick={() => setIsOpen(false)}
                 className="self-end text-white/40 hover:text-gold mb-12"
                 aria-label="Close menu"
               >
                 <X size={32} />
               </button>
               <div className="flex flex-col space-y-12">
-                {['Shop', 'Story', 'Bespoke', 'Wishlist', 'Cart', 'Profile'].map((item, i) => (
-                  <Link 
-                    key={item} 
+                {[
+                  'Shop',
+                  'Story',
+                  'Bespoke',
+                  'Wishlist',
+                  'Cart',
+                  'Profile',
+                ].map((item, i) => (
+                  <Link
+                    key={item}
                     to={`/${item.toLowerCase() === 'bespoke' ? 'bespoke' : item.toLowerCase()}`}
                     className="font-serif text-5xl text-white hover:text-gold transition-all"
                   >
