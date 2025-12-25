@@ -1,0 +1,11 @@
+{
+  "name": "Marjahan's Heritage Vault",
+  "short_name": "MarjahanAI",
+  "description": "Premium Anti-gravity Jewelry Management & E-commerce Platform.",
+  "version": "2.1.0",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

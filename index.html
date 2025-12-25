@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marjahan's Jewelry Heritage | The Digital Vault</title>
+    <meta name="description" content="Explore Dhaka's most prestigious handcrafted 22K gold jewelry. Where luxury meets affordability since 1994." />
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Marjahan's Jewelry Heritage | The Digital Vault" />
+    <meta property="og:description" content="Exquisite handcrafted 22K gold jewelry from the heart of Old Dhaka." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=1200" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                50: '#fefce8',
+                100: '#fef9c3',
+                200: '#fef08a',
+                300: '#fde047',
+                400: '#facc15',
+                500: '#eab308',
+                600: '#ca8a04',
+                700: '#a16207',
+                800: '#854d0e',
+                900: '#713f12',
+                DEFAULT: '#D4AF37'
+              },
+              onyx: {
+                800: '#111111',
+                900: '#080808',
+                950: '#000000',
+                DEFAULT: '#000000'
+              }
+            },
+            fontFamily: {
+              serif: ['Playfair Display', 'serif'],
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --gold-primary: #D4AF37;
+        --gold-glow: rgba(212, 175, 55, 0.4);
+      }
+      
+      /* Antigravity Global Physics */
+      html, body {
+        cursor: none !important;
+        scroll-behavior: smooth;
+        background-color: #000000;
+        color: #ffffff;
+        overflow-x: hidden;
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Custom Premium Cursor */
+      #custom-cursor {
+        width: 10px;
+        height: 10px;
+        background: var(--gold-primary);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: difference;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s ease-out;
+      }
+
+      #cursor-follower {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--gold-primary);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        opacity: 0.3;
+        transform: translate(-50%, -50%);
+        transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s ease;
+      }
+
+      .cursor-active #custom-cursor {
+        transform: translate(-50%, -50%) scale(0.6);
+        background: white;
+      }
+
+      .cursor-active #cursor-follower {
+        transform: translate(-50%, -50%) scale(1.8);
+        background: rgba(212, 175, 55, 0.05);
+        border-color: white;
+        opacity: 0.8;
+      }
+
+      .gold-text-gradient {
+        background: linear-gradient(
+          to right, 
+          #BF953F, 
+          #FCF6BA 20%, 
+          #B38728 40%, 
+          #FBF5B7 60%, 
+          #AA771C 80%, 
+          #BF953F 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine 4s linear infinite;
+      }
+      
+      @keyframes shine {
+        to { background-position: 200% center; }
+      }
+
+      .gold-border {
+        border: 1px solid rgba(212, 175, 55, 0.15);
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      
+      .gold-border:hover {
+        border: 1px solid rgba(212, 175, 55, 0.6);
+        box-shadow: 0 0 40px var(--gold-glow);
+      }
+
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(#D4AF37, #AA771C);
+        border-radius: 10px;
+      }
+
+      .glass-noir {
+        background: rgba(8, 8, 8, 0.85);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      
+      .glass-dark {
+        background: rgba(20, 20, 20, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      
+      .gold-ticker-wrap {
+        overflow: hidden;
+        white-space: nowrap;
+        background: rgba(0, 0, 0, 1);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      }
+      
+      .gold-ticker {
+        display: inline-block;
+        padding-left: 100%;
+        animation: ticker 40s linear infinite;
+      }
+      
+      @keyframes ticker {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(-100%, 0); }
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+        "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+        "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0",
+        "framer-motion": "https://esm.sh/framer-motion@^11.0.0",
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "react": "https://esm.sh/react@^19.2.3"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="custom-cursor"></div>
+    <div id="cursor-follower"></div>
+    <div id="root"></div>
+    <script>
+      const cursor = document.getElementById('custom-cursor');
+      const follower = document.getElementById('cursor-follower');
+      
+      let mouseX = 0, mouseY = 0;
+      let followerX = 0, followerY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        
+        cursor.style.left = mouseX + 'px';
+        cursor.style.top = mouseY + 'px';
+      });
+
+      // Smooth lerp for follower
+      function animate() {
+        const dx = mouseX - followerX;
+        const dy = mouseY - followerY;
+        
+        followerX += dx * 0.15;
+        followerY += dy * 0.15;
+        
+        follower.style.left = followerX + 'px';
+        follower.style.top = followerY + 'px';
+        
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      document.addEventListener('mousedown', () => document.body.classList.add('cursor-active'));
+      document.addEventListener('mouseup', () => document.body.classList.remove('cursor-active'));
+
+      const interactiveSelector = 'a, button, input, select, textarea, [role="button"], label';
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest(interactiveSelector)) {
+          document.body.classList.add('cursor-active');
+        }
+      });
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.closest(interactiveSelector)) {
+          document.body.classList.remove('cursor-active');
+        }
+      });
+    </script>
+  </body>
+</html>
